@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تفقيط الأرقام بالحروف | تحويل المبلغ إلى كلمات عربية للفواتير والشيكات</title>
+<meta name="description" content="أداة مجانية لتحويل الأرقام والمبالغ إلى كلمات عربية (تفقيط) للفواتير والشيكات والعقود، بالجنيه المصري والريال والدولار وعملات أخرى، مع القروش والهللات. انسخ النتيجة بضغطة واحدة.">
+<meta property="og:title" content="تفقيط الأرقام بالحروف">
+<meta property="og:description" content="حوّل أي مبلغ إلى كلمات عربية للفواتير والشيكات، وانسخه بضغطة واحدة. مجانًا وبدون تسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://divan-eg.github.io/tafqeet/">
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", Tahoma, Arial, sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:1.9rem; margin:0 0 8px; }
+  .sub { color:var(--muted); margin:0 0 24px; line-height:1.8; }
+  .card { background:var(--card); border-radius:16px; padding:24px; }
+  label { display:block; margin:16px 0 6px; font-weight:600; }
+  input, select { width:100%; padding:14px; font-size:1.25rem; border-radius:10px;
+    border:1px solid #334155; background:#0b1220; color:var(--text); }
+  input { direction:ltr; text-align:left; }
+  .result { margin-top:24px; padding:20px; background:#0b1220; border:1px dashed var(--accent);
+    border-radius:12px; font-size:1.35rem; line-height:2; min-height:84px; }
+  .error { color:#f87171; font-size:1rem; }
+  button { margin-top:16px; width:100%; padding:14px; font-size:1.1rem; font-weight:700;
+    border:0; border-radius:10px; background:var(--accent); color:#082f49; cursor:pointer; }
+  button:active { transform:scale(.99); }
+  .examples { margin-top:20px; color:var(--muted); line-height:2; }
+  .examples button { width:auto; margin:4px; padding:6px 14px; font-size:.95rem;
+    background:#334155; color:var(--text); }
+  section { margin-top:40px; line-height:1.9; color:#cbd5e1; }
+  h2 { color:var(--text); font-size:1.25rem; }
+  a { color:var(--accent); }
+  footer { margin-top:48px; color:var(--muted); font-size:.9rem; line-height:1.9; }
+</style>
+</head>
+<body>
+<main>
+  <h1>تفقيط الأرقام بالحروف</h1>
+  <p class="sub">حوّل أي مبلغ إلى كلمات عربية جاهزة للفواتير والشيكات والعقود والإيصالات.
+  اكتب الرقم، وانسخ النتيجة بضغطة واحدة. مجانًا، بدون تسجيل، وبيشتغل على موبايلك.</p>
+
+  <div class="card">
+    <label for="amount">المبلغ</label>
+    <input id="amount" inputmode="decimal" placeholder="1234.50" value="1234.50" autocomplete="off">
+    <label for="currency">العملة</label>
+    <select id="currency">
+      <option value="EGP" selected>جنيه مصري (قرش)</option>
+      <option value="SAR">ريال سعودي (هللة)</option>
+      <option value="AED">درهم إماراتي (فلس)</option>
+      <option value="KWD">دينار كويتي (فلس)</option>
+      <option value="USD">دولار أمريكي (سنت)</option>
+      <option value="NONE">رقم فقط بدون عملة</option>
+    </select>
+    <div class="result" id="result" aria-live="polite"></div>
+    <button id="copy" type="button">نسخ النتيجة</button>
+    <div class="examples">جرّب:
+      <button type="button" data-v="500">500</button>
+      <button type="button" data-v="2750.75">2750.75</button>
+      <button type="button" data-v="100000">100000</button>
+      <button type="button" data-v="1234567.89">1234567.89</button>
+    </div>
+  </div>
+
+  <section>
+    <h2>إيه هو التفقيط؟</h2>
+    <p>التفقيط هو كتابة المبلغ بالحروف بدل الأرقام، وبيُستخدم في الشيكات والفواتير والعقود
+    عشان يمنع التلاعب في الرقم. مثال: 1234.50 جنيه تتكتب
+    «ألف ومائتان وأربعة وثلاثون جنيهًا وخمسون قرشًا فقط لا غير».</p>
+    <h2>أسئلة شائعة</h2>
+    <p><strong>هل الأداة مجانية؟</strong> أيوه، مجانية بالكامل ومفتوحة المصدر، ومفيش تسجيل ولا إعلانات.</p>
+    <p><strong>هل بياناتي بتتبعت لأي مكان؟</strong> لأ، التحويل بيحصل بالكامل على جهازك.</p>
+    <p><strong>لقيت خطأ في صياغة مبلغ؟</strong>
+    <a href="https://github.com/divan-eg/tafqeet/issues/new">افتح Issue على GitHub</a>
+    واكتب الرقم والصياغة الصح، وهنصلّحها.</p>
+  </section>
+
+  <footer>
+    أداة مفتوحة المصدر من <a href="https://github.com/divan-eg/tafqeet">divan-eg/tafqeet</a>
+    على GitHub — نجمة ⭐ بتساعد غيرك يوصلها.
+  </footer>
+</main>
+<script src="tafqeet.js"></script>
+<script>
+  var amount = document.getElementById("amount");
+  var currency = document.getElementById("currency");
+  var result = document.getElementById("result");
+  var copyBtn = document.getElementById("copy");
+  function update() {
+    try {
+      result.textContent = Tafqeet.tafqeet(amount.value, currency.value);
+      result.classList.remove("error");
+    } catch (e) {
+      result.textContent = e.message;
+      result.classList.add("error");
+    }
+    copyBtn.textContent = "نسخ النتيجة";
+  }
+  amount.addEventListener("input", update);
+  currency.addEventListener("change", update);
+  document.querySelectorAll(".examples button").forEach(function (b) {
+    b.addEventListener("click", function () { amount.value = b.dataset.v; update(); });
+  });
+  copyBtn.addEventListener("click", function () {
+    if (result.classList.contains("error")) return;
+    navigator.clipboard.writeText(result.textContent).then(function () {
+      copyBtn.textContent = "اتنسخت ✓";
+    });
+  });
+  update();
+</script>
+</body>
+</html>
